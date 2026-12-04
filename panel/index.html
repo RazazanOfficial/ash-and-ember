@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src {{csp}}; img-src {{csp}}; script-src 'nonce-{{nonce}}';">
+  <link rel="stylesheet" href="{{css}}">
+  <script defer nonce="{{nonce}}" src="{{strength-js}}"></script>
+  <script defer nonce="{{nonce}}" src="{{preview-js}}"></script>
+  <script defer nonce="{{nonce}}" src="{{js}}"></script>
+  <title>Ash &amp; Ember</title>
+</head>
+<body data-effect-base="{{effect-base}}">
+  <main>
+    <header class="hero">
+      <span class="sigil" aria-hidden="true"><span></span></span>
+      <h1>Ash &amp; Ember</h1>
+    </header>
+    <section aria-label="Color themes">
+      <div class="themes" id="themes"></div>
+    </section>
+    <section class="settings live-preview" aria-labelledby="preview-heading">
+      <header class="preview-header">
+        <h2 id="preview-heading">Code preview</h2>
+        <button id="reset-sample" class="button secondary">Reset sample</button>
+      </header>
+      <div class="preview-toolbar">
+        <label for="language">Language <select id="language"></select></label>
+        <label for="code-font">Font <select id="code-font"></select></label>
+        <label for="mode">Typing effect
+          <select id="mode">
+            <option value="mix">Random mix</option>
+            <option value="ripple">Ripple</option>
+            <option value="droplets">Droplets</option>
+            <option value="pixels">Pixels</option>
+            <option value="sparks">Sparks</option>
+            <option value="embers">Embers</option>
+            <option value="off">Off</option>
+          </select>
+        </label>
+        <label class="preview-intensity" for="intensity">
+          <span>Intensity <output id="intensity-value" for="intensity">56%</output></span>
+          <input id="intensity" type="range" min="1" max="100" value="56">
+        </label>
+        <button id="try-effect" class="button primary">Try effect</button>
+      </div>
+      <div id="sample-editor" class="sample-editor">
+        <pre id="syntax-layer" aria-hidden="true"></pre>
+        <textarea id="sample-input" aria-label="Editable code sample" aria-describedby="sample-help" maxlength="4000" wrap="off" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+        <canvas id="preview-particles" aria-hidden="true"></canvas>
+      </div>
+      <div class="preview-footer">
+        <p class="help" id="sample-help">Type here to try the effect. Sample edits stay in this preview.</p>
+        <div class="type-actions">
+          <button id="apply-font" class="button secondary">Apply font to editor</button>
+          <button id="restore-font" class="button secondary" hidden>Restore previous font</button>
+        </div>
+      </div>
+    </section>
+    <div class="controls">
+      <section class="settings" aria-labelledby="effects-heading">
+        <h2 id="effects-heading">Typing effects</h2>
+        <label class="row" for="shake"><span>Shake on rapid typing</span><input id="shake" type="checkbox"></label>
+        <p class="help" id="motion-note" hidden>Reduced motion is active. Animation in the preview is paused.</p>
+        <p class="help" id="power-mode-note" hidden>Power Mode is enabled. Its effects can overlap in the editor.</p>
+      </section>
+      <section class="settings" aria-labelledby="music-heading">
+        <h2 id="music-heading">Background music</h2>
+        <label class="row" for="track"><span>Track</span><select id="track"></select></label>
+        <p class="help" id="track-credit"></p>
+        <p class="help" id="music-status" role="status" aria-live="polite"></p>
+        <div class="music-actions">
+          <button id="toggle-track" class="button primary" aria-pressed="false">Play</button>
+          <button id="choose-track" class="button secondary">Use my file</button>
+        </div>
+        <label class="row slider" for="volume"><span>Volume</span>
+          <input id="volume" type="range" min="0" max="100" value="16">
+          <output id="volume-value" for="volume">16%</output>
+        </label>
+        <label class="row" for="repeat"><span>Repeat track</span><input id="repeat" type="checkbox" checked></label>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

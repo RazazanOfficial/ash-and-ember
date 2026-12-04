@@ -1,0 +1,19 @@
+{
+  "width": 52,
+  "height": 22,
+  "anchor": 17,
+  "frameCount": 12,
+  "frameMs": 34,
+  "bands": [
+    { "id": "soft", "max": 33, "width": 36, "height": 16, "anchor": 12 },
+    { "id": "medium", "max": 69, "width": 52, "height": 22, "anchor": 17 },
+    { "id": "strong", "max": 100, "width": 78, "height": 29, "anchor": 25 }
+  ],
+  "colors": {
+    "ripple": "#C6AAFF",
+    "droplets": "#81DCF4",
+    "pixels": "#9BDAD3",
+    "sparks": "#F3C983",
+    "embers": "#F3A07B"
+  }
+}

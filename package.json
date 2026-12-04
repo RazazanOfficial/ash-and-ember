@@ -1,0 +1,162 @@
+{
+  "name": "ash-and-ember",
+  "displayName": "Ash & Ember",
+  "description": "Five Dark Souls-inspired color themes, soft typing effects, and optional local background music.",
+  "publisher": "ash-and-ember",
+  "version": "1.2.2",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Themes",
+    "Other"
+  ],
+  "main": "./src/extension.js",
+  "files": [
+    "LICENSE",
+    "src/*.js",
+    "src/*.json",
+    "assets/effects/soft/*.png",
+    "assets/effects/medium/*.png",
+    "assets/effects/strong/*.png",
+    "panel/**",
+    "themes/**",
+    "audio/*.mp3",
+    "THIRD_PARTY_NOTICES.md",
+    "bin/MusicPlayer.exe"
+  ],
+  "extensionKind": [
+    "ui"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": {
+      "supported": true
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build-themes.js && node scripts/build-effects.js && node scripts/build-player.js",
+    "package": "vsce package --no-dependencies --allow-missing-repository --no-rewrite-relative-links --out dist"
+  },
+  "contributes": {
+    "themes": [
+      {
+        "id": "Ash & Ember - Artorias",
+        "label": "Ash & Ember - Artorias",
+        "uiTheme": "vs-dark",
+        "path": "./themes/artorias.json"
+      },
+      {
+        "id": "Ash & Ember - Anor Londo",
+        "label": "Ash & Ember - Anor Londo",
+        "uiTheme": "vs-dark",
+        "path": "./themes/anor-londo.json"
+      },
+      {
+        "id": "Ash & Ember - Abyss",
+        "label": "Ash & Ember - Abyss",
+        "uiTheme": "vs-dark",
+        "path": "./themes/abyss.json"
+      },
+      {
+        "id": "Ash & Ember - Firelink Shrine",
+        "label": "Ash & Ember - Firelink Shrine",
+        "uiTheme": "vs-dark",
+        "path": "./themes/firelink.json"
+      },
+      {
+        "id": "Ash & Ember - Darkroot Garden",
+        "label": "Ash & Ember - Darkroot Garden",
+        "uiTheme": "vs-dark",
+        "path": "./themes/darkroot.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "ashandember.open",
+        "title": "Open theme and effects panel",
+        "category": "Ash & Ember"
+      },
+      {
+        "command": "ashandember.selectTheme",
+        "title": "Select a theme",
+        "category": "Ash & Ember"
+      },
+      {
+        "command": "ashandember.toggleEffects",
+        "title": "Toggle typing effects",
+        "category": "Ash & Ember"
+      },
+      {
+        "command": "ashandember.chooseMusic",
+        "title": "Choose local music",
+        "category": "Ash & Ember"
+      },
+      {
+        "command": "ashandember.toggleMusic",
+        "title": "Toggle background music",
+        "category": "Ash & Ember"
+      }
+    ],
+    "configuration": {
+      "title": "Ash & Ember",
+      "properties": {
+        "ashandember.effects.mode": {
+          "type": "string",
+          "enum": [
+            "mix",
+            "ripple",
+            "droplets",
+            "pixels",
+            "sparks",
+            "embers",
+            "off"
+          ],
+          "default": "mix",
+          "description": "Choose a fixed typing effect, use a random mix, or turn effects off. The choice is independent of the color theme.",
+          "scope": "application"
+        },
+        "ashandember.effects.intensity": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "default": 56,
+          "description": "Size, brightness, and fade duration of the particles around the caret.",
+          "scope": "application"
+        },
+        "ashandember.effects.shake": {
+          "type": "boolean",
+          "default": false,
+          "description": "Briefly tremble a few letters near the caret after rapid typing. Disabled when wrapping is active.",
+          "scope": "application"
+        },
+        "ashandember.music.enabled": {
+          "type": "boolean",
+          "default": false,
+        "description": "Play the selected track in the background on Windows. Turning this off stops playback.",
+          "scope": "application"
+        },
+        "ashandember.music.volume": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100,
+          "default": 16,
+          "description": "Background music volume in percent.",
+          "scope": "application"
+        },
+        "ashandember.music.repeat": {
+          "type": "boolean",
+          "default": true,
+          "description": "Loop the selected track.",
+          "scope": "application"
+        }
+      }
+    }
+  }
+}

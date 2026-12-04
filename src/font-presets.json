@@ -1,0 +1,8 @@
+[
+  { "id": "current", "label": "Current editor font" },
+  { "id": "cascadia-mono", "label": "Cascadia Mono", "family": "'Cascadia Mono', Consolas, monospace" },
+  { "id": "cascadia-code", "label": "Cascadia Code", "family": "'Cascadia Code', Consolas, monospace" },
+  { "id": "consolas", "label": "Consolas", "family": "Consolas, monospace" },
+  { "id": "lucida", "label": "Lucida Console", "family": "'Lucida Console', monospace" },
+  { "id": "courier", "label": "Courier New", "family": "'Courier New', monospace" }
+]
